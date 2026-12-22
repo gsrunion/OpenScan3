@@ -108,7 +108,17 @@ VENDOR_NOTIFY_SHORT = "ff02"
 
 
 def _uuid_ends_with(uuid: str, short: str) -> bool:
-    return uuid.lower().replace("-", "").endswith(short.lower())
+    """Match a 16-bit short id against a short or 128-bit Bluetooth UUID.
+
+    Standard 128-bit UUIDs embed the short id as ``0000<short>-0000-1000-8000-
+    00805f9b34fb`` (e.g. FFE1 -> ``0000ffe1-...``), so a plain ``endswith`` never
+    matches them; vendor UUIDs like ``02f00000-...-ff02`` do end with it.
+    """
+    compact = uuid.lower().replace("-", "")
+    short = short.lower()
+    if compact == short or compact.endswith(short):
+        return True
+    return len(compact) == 32 and compact.startswith("0000") and compact[4:8] == short
 
 
 class BleakTransport:

@@ -537,7 +537,36 @@ class MotorController(StatefulHardware, SleepCapableHardware):
                 self._target_angle = None
                 notify_busy_change("motors", self.model.name)
 
-create_motor_controller, get_motor_controller, remove_motor_controller, _motor_registry = create_controller_registry(MotorController)
+_create_gpio_motor_controller, get_motor_controller, remove_motor_controller, _motor_registry = create_controller_registry(MotorController)
+
+
+def create_motor_controller(motor: Motor):
+    """Create or fetch the controller for ``motor``, dispatching on driver.
+
+    ``driver="gpio"`` (the default) keeps the original stepper controller;
+    ``driver="revopoint"`` creates a :class:`RevopointMotorController` whose
+    axis is mapped onto the Revopoint Dual Axis Turntable over BLE. Both
+    controller types live in the same motor registry so the scan task, the
+    ``/motors`` API and endstops keep working unchanged.
+    """
+    if motor.name in _motor_registry:
+        return _motor_registry[motor.name]
+
+    driver = (
+        getattr(motor.settings, "driver", "gpio")
+        if motor.settings is not None
+        else "gpio"
+    )
+    if driver == "revopoint":
+        from openscan_firmware.controllers.hardware.revopoint.motor_controller import (
+            RevopointMotorController,
+        )
+
+        controller = RevopointMotorController(motor)
+        _motor_registry[motor.name] = controller
+        return controller
+
+    return _create_gpio_motor_controller(motor)
 
 
 def get_all_motor_controllers():

@@ -28,6 +28,7 @@ override_dh_auto_install:
 	mkdir -p $(RELEASE_DIR)/default-settings/logging
 	cp -a settings/device/default_*.json $(RELEASE_DIR)/default-settings/device/
 	cp -a settings/device/example_custom.json $(RELEASE_DIR)/default-settings/device/
+	cp -a settings/device/revopoint_turntable_custom.json $(RELEASE_DIR)/default-settings/device/
 	cp -a settings/firmware/*.json $(RELEASE_DIR)/default-settings/firmware/
 	cp -a settings/logging/*.json $(RELEASE_DIR)/default-settings/logging/
 	python3 scripts/write-release-metadata.py \

@@ -12,6 +12,12 @@ The goal of OpenScan3 is providing a hackable and extensible firmware for common
 OpenScan3 is primarily developed for the Raspberry Pi 4 with 2 GB RAM. Raspberry Pi 3 and 5 are supported where possible.
 See [`docs/HARDWARE_COMPATIBILITY.md`](docs/HARDWARE_COMPATIBILITY.md) for the supported Raspberry Pi and camera combinations.
 
+For custom rigs, the two GPIO stepper axes can optionally be replaced by a
+Revopoint Dual Axis Turntable over Bluetooth LE (`"driver": "revopoint"` per
+motor). See [`docs/REVOPOINT_TURNTABLE.md`](docs/REVOPOINT_TURNTABLE.md) for the
+mapping, configuration, API behaviour and limitations; GPIO setups are
+unaffected.
+
 
 OpenScan3 is maintained by [OpenScan.eu](https://openscan.eu).
 

@@ -1,0 +1,55 @@
+{
+    "name": "OpenScan3 + Revopoint Dual Axis Turntable",
+    "model": "custom",
+    "shield": "custom",
+    "cameras": {},
+    "motors": {
+        "rotor": {
+            "driver": "revopoint",
+            "acceleration": 20000,
+            "max_speed": 5000,
+            "steps_per_rotation": 3200,
+            "min_angle": 70,
+            "max_angle": 110,
+            "home_angle": 90,
+            "revopoint": {
+                "axis": "tilt",
+                "device_name": "REVO_DUAL_AXIS_TABLE",
+                "tilt_zero_angle": 90.0,
+                "tilt_min_deg": -20.0,
+                "tilt_max_deg": 20.0,
+                "tilt_micro_step_deg": 2.0,
+                "tilt_micro_pause_s": 0.8,
+                "tilt_rate_deg_per_s": 8.8,
+                "tilt_step_safety": 1.3,
+                "tilt_step_margin_s": 0.3,
+                "tilt_settle_dwell_s": 1.0,
+                "tilt_speed_s_per_sweep": 45.0
+            }
+        },
+        "turntable": {
+            "driver": "revopoint",
+            "acceleration": 5000,
+            "max_speed": 5000,
+            "steps_per_rotation": 3200,
+            "min_angle": 0,
+            "max_angle": 360,
+            "home_angle": 0,
+            "revopoint": {
+                "axis": "rotation",
+                "device_name": "REVO_DUAL_AXIS_TABLE",
+                "rotation_speed_s_per_rev": 17.5,
+                "settle_poll_s": 0.25,
+                "settle_stable_s": 0.5,
+                "settle_tolerance_deg": 0.3,
+                "settle_timeout_s": 60.0
+            }
+        }
+    },
+    "lights": {},
+    "idle_timeout": 0.0,
+    "motors_timeout": 0.0,
+    "scan_radius_mm": 1.0,
+    "startup_mode": "startup_enabled",
+    "calibrate_mode": "calibrate_manual"
+}

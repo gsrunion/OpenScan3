@@ -50,6 +50,10 @@ dev = [
   "pytest-asyncio==0.26.0",
   "httpx",
 ]
+# Optional BLE backend for the Revopoint Dual Axis Turntable (driver="revopoint").
+revopoint = [
+  "bleak>=0.22.0",
+]
 
 [project.urls]
 Homepage = "https://github.com/OpenScan-org/OpenScan3"
@@ -75,6 +79,7 @@ include = ["openscan_firmware*"]
   "settings/device/default_mini_blackshield.json",
   "settings/device/default_mini_greenshield.json",
   "settings/device/example_custom.json",
+  "settings/device/revopoint_turntable_custom.json",
 ]
 "openscan_firmware/settings/firmware" = [
   "settings/firmware/*.json",
